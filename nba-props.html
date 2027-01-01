@@ -313,7 +313,7 @@ summary::-webkit-details-marker{display:none}
 <header class="side"><div class="brand"><i aria-hidden="true">Δ</i>Delta Props</div><nav aria-label="Main"><a href="index.html#open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v17l-2.3-1.8L14.3 20 12 18.2 9.7 20l-2.4-1.8L5 20z"/><path d="M8.5 8h7M8.5 12h4"/></svg>Slips</a><a href="index.html#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 1.500v5M12 17.500v5M1.500 12h5M17.500 12h5"/></svg>AI accuracy</a><a href="nba-props.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.800 5.500c3 3.500 3 9.500 0 13M18.200 5.500c-3 3.500-3 9.500 0 13"/></svg>NBA props</a></nav><p><a class="flog" href="full.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Full log</a>Paper picks only.<br><span id="asof"></span></p></header>
 <div class="in">
   <div id="intro"></div>
-  <div class="head"><ul class="key"><li><b class="n" style="color:var(--felt-text)">93%</b>How often it hit in games of 24+ minutes</li><li><b class="n" style="color:var(--felt-text)">−/+</b>Showing −3000 to +100</li><li><i class="dot"></i>Qualifies: 85%+ over 10 or more games, line above 5, odds −400 to −3500, no Unders</li></ul><div class="pick" role="group" aria-label="View" id="view"></div></div>
+  <div class="head"><ul class="key"><li><b class="n" style="color:var(--felt-text)">93%</b>How often it hit in games of 24+ minutes</li><li><b class="n" style="color:var(--felt-text)">−/+</b>Showing −3500 to +100</li><li><i class="dot"></i>Qualifies: 85%+ over 10 or more games, line above 5, odds −400 to −3500, no Unders</li></ul><div class="pick" role="group" aria-label="View" id="view"></div></div>
   <div class="desk"><nav class="who" id="who" aria-label="Players"></nav><main id="form"></main><section id="board" aria-label="All props"></section><div class="right"><aside class="tick zero" id="tick" aria-label="Your slip"></aside><aside class="inj" id="inj" aria-label="Injury report"></aside></div></div>
 <footer class="pfoot"><a class="flog" href="full.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Full log</a><p>Paper picks only.</p></footer>
 </div>
@@ -328,11 +328,11 @@ const DATA = {"scraped":"Thu Dec 31, 2026 1:53 PM ET","names":["Aaron Gordon","A
 var N=DATA.names||[], P=DATA.props||[], PL=DATA.players||{}, HEADS=DATA.heads||{}, CFG=DATA.cfg||{}, MU=(DATA.mu||{}).players||{};
 /* no lines on the board yet (FanDuel posts player props during the morning): say so instead of an empty page */
 if(!P.length||!N.length){$("intro").innerHTML='<div class="hero n"><h1>Props not<br>posted yet</h1><dl><div><dt>FanDuel NY</dt><dd>Soon</dd></div></dl></div><p class="stale">FanDuel hasn\u2019t posted today\u2019s NBA player props yet. The 10 AM refresh picks them up automatically.</p>';document.querySelectorAll(".head,.desk").forEach(function(e){e.style.display="none";});return;}
-/* Jan 1 2027 (Wumbo): display only lines priced -3000 to +100 inclusive, every market (main O/U, milestones, alt rungs, combos, specials) */
-var OMIN=-3000,OMAX=100;function inRange(o){return o!=null&&o>=OMIN&&o<=OMAX;}
+/* Jan 1 2027 (Wumbo): display only lines priced -3500 to +100 inclusive, every market (main O/U, milestones, alt rungs, combos, specials) */
+var OMIN=-3500,OMAX=100;function inRange(o){return o!=null&&o>=OMIN&&o<=OMAX;}
 P=P.filter(function(p){return inRange(p[5]);});
 var LAD={};(function(){var A=(DATA.ladders||{}).alt||{};Object.keys(A).forEach(function(n){Object.keys(A[n]).forEach(function(m){var r=A[n][m].filter(function(x){return inRange(x[1]);});if(r.length)(LAD[n]=LAD[n]||{})[m]=r;});});})();
-if(!P.length){$("intro").innerHTML='<p class="stale">No lines priced −3000 to +100 right now.</p>';document.querySelectorAll(".head,.desk").forEach(function(e){e.style.display="none";});return;}
+if(!P.length){$("intro").innerHTML='<p class="stale">No lines priced −3500 to +100 right now.</p>';document.querySelectorAll(".head,.desk").forEach(function(e){e.style.display="none";});return;}
 var MK={PTS:"Points",REB:"Rebounds",AST:"Assists","3PM":"Threes",PRA:"Points + rebounds + assists",PR:"Points + rebounds",PA:"Points + assists",RA:"Rebounds + assists",STL:"Steals",BLK:"Blocks"};
 var SHORT={PTS:"points",REB:"rebounds",AST:"assists","3PM":"threes",PRA:"pts+reb+ast",PR:"pts+reb",PA:"pts+ast",RA:"reb+ast",STL:"steals",BLK:"blocks",DD:"double-double",TD:"triple-double"};
 var COL={PTS:[4],REB:[5],AST:[6],"3PM":[7],STL:[8],BLK:[9],PR:[4,5],PA:[4,6],RA:[5,6],PRA:[4,5,6]};
@@ -435,7 +435,7 @@ function ladder(m,ids){
   return '<details class="all lad"'+(st.lad?' open':'')+'><summary>Full ladder: '+R.length+' lines'+(alt.length?' ('+alt.length+' alt)':'')+'</summary><div><table class="n"><tr><th>Line</th><th>Price</th><th>Implied</th><th>Hit</th><th>Last 10</th></tr>'+
    R.map(function(r){var s=rate(n,m,r.k,r.u),h=s.n?Math.round(s.h/s.n*100):null,im=implied(r.o);
      return '<tr'+(r.main?' class="main"':'')+'><td><b>'+esc(r.lab)+'</b><small>'+esc(r.tag)+'</small></td><td>'+odds(r.o)+'</td><td>'+Math.round(im)+'%</td><td class="'+(h!=null&&h>=im+5?'up':'')+'">'+(h==null?'\u2013':h+'%')+'</td><td>'+(s.ln?s.l+'/'+s.ln:'\u2013')+'</td></tr>';}).join("")+
-   '</table></div><p>Hit = games of '+MINS+'+ minutes, both seasons. Green = hit rate 5+ points above the price\u2019s implied %. FanDuel NY prices, showing −3000 to +100.</p></details>';
+   '</table></div><p>Hit = games of '+MINS+'+ minutes, both seasons. Green = hit rate 5+ points above the price\u2019s implied %. FanDuel NY prices, showing −3500 to +100.</p></details>';
 }
 function market(m,ids){
   var L=ids.filter(function(i){return P[i][2]==="L";}).sort(function(a,b){return P[a][3]-P[b][3];}),
